@@ -3,11 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Website journey monitoring | PRODUCT_NAME</title>
-    <meta
-      name="description"
-      content="PRODUCT_NAME runs browser journeys on verified websites, captures errors, explains findings, and opens GitHub issues with evidence."
-    />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>DRAFT: Website journey monitoring | PRODUCT_NAME</title>
+    <meta name="description" content="PRODUCT_NAME runs browser journeys on verified websites, captures errors, explains findings, and opens GitHub issues with evidence." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="stylesheet" href="/styles.css" />
@@ -25,16 +23,9 @@
         </nav>
       </div>
     </header>
-    <main>
-      <h1>Find the broken checkout before your customers do.</h1>
-      <p>
-        PRODUCT_NAME runs real browser journeys on your website, records JavaScript errors and
-        failed requests, explains each problem, and opens a GitHub issue with the evidence.
-      </p>
-      <p>
-        <a class="btn-primary" href="/signup">Start monitoring a site</a>
-        <a href="/product">See how it works</a>
-      </p>
+    <main><p class="muted"><strong>DRAFT:</strong> Not for publication until product features and real screenshots are verified.</p><h1>Find the broken checkout before your customers do.</h1>
+      <p>PRODUCT_NAME runs real browser journeys on your website, records JavaScript errors and failed requests, explains each problem, and opens a GitHub issue with the evidence.</p>
+      <p><a class="btn-primary" href="/signup">Start monitoring a site</a> <a href="/product">See how it works</a></p>
       <h2>How it works</h2>
       <ol>
         <li>Verify your domain with a DNS TXT record or well-known file.</li>
@@ -44,45 +35,16 @@
       </ol>
       <h2>What it detects</h2>
       <table>
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Category</th><th>Description</th></tr></thead>
         <tbody>
-          <tr>
-            <td><code>js_exception</code></td>
-            <td>Uncaught JavaScript exceptions thrown during a run.</td>
-          </tr>
-          <tr>
-            <td><code>console_error</code></td>
-            <td>Errors logged to the browser console.</td>
-          </tr>
-          <tr>
-            <td><code>network_failure</code></td>
-            <td>Failed first-party network requests.</td>
-          </tr>
-          <tr>
-            <td><code>http_error</code></td>
-            <td>HTTP 4xx and 5xx responses on first-party requests.</td>
-          </tr>
-          <tr>
-            <td><code>assertion_failure</code></td>
-            <td>Expected text or URL assertions that did not match.</td>
-          </tr>
-          <tr>
-            <td><code>performance</code></td>
-            <td>Page load and Largest Contentful Paint threshold breaches.</td>
-          </tr>
-          <tr>
-            <td><code>accessibility</code></td>
-            <td>Automated serious violations only. Cannot prove full accessibility.</td>
-          </tr>
-          <tr>
-            <td><code>broken_link</code></td>
-            <td>Broken links encountered during a journey.</td>
-          </tr>
+          <tr><td><code>js_exception</code></td><td>Uncaught JavaScript exceptions thrown during a run.</td></tr>
+          <tr><td><code>console_error</code></td><td>Errors logged to the browser console.</td></tr>
+          <tr><td><code>network_failure</code></td><td>Failed first-party network requests.</td></tr>
+          <tr><td><code>http_error</code></td><td>HTTP 4xx and 5xx responses on first-party requests.</td></tr>
+          <tr><td><code>assertion_failure</code></td><td>Expected text or URL assertions that did not match.</td></tr>
+          <tr><td><code>performance</code></td><td>Page load and Largest Contentful Paint threshold breaches.</td></tr>
+          <tr><td><code>accessibility</code></td><td>Automated serious violations only. Cannot prove full accessibility.</td></tr>
+          <tr><td><code>broken_link</code></td><td>Broken links encountered during a journey.</td></tr>
         </tbody>
       </table>
       <h2>What it does not do</h2>
@@ -92,13 +54,7 @@
         <li>Automated accessibility checks do not prove full compliance.</li>
       </ul>
       <h2>Security summary</h2>
-      <p>
-        Domain ownership is required before any scan runs. Data is isolated per organization using
-        PostgreSQL Row Level Security. Stored credentials use AES-256-GCM envelope encryption.
-        Evidence is redacted before AI analysis. Read the full
-        <a href="/security">Security page</a>.
-      </p>
-    </main>
+      <p>Domain ownership is required before any scan runs. Data is isolated per organization using PostgreSQL Row Level Security. Stored credentials use AES-256-GCM envelope encryption. Evidence is redacted before AI analysis. Read the full <a href="/security">Security page</a>.</p></main>
     <footer>
       <div class="wrap nav">
         <span class="muted">PRODUCT_NAME</span>

@@ -69,13 +69,19 @@ code { font-family: "IBM Plex Mono", ui-monospace, monospace; background: var(--
 }
 `;
 
+/**
+ * DRAFT marketing page generator. Do NOT publish until Phase 4B, live AI/GitHub,
+ * and the real React dashboard are complete and real demo screenshots exist.
+ * All pages include robots noindex/nofollow while in DRAFT status.
+ */
 function renderPage(title: string, description: string, content: string): string {
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${title} | PRODUCT_NAME</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <title>DRAFT: ${title} | PRODUCT_NAME</title>
     <meta name="description" content="${description}" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -94,7 +100,7 @@ function renderPage(title: string, description: string, content: string): string
         </nav>
       </div>
     </header>
-    <main>${content}</main>
+    <main><p class="muted"><strong>DRAFT:</strong> Not for publication until product features and real screenshots are verified.</p>${content}</main>
     <footer>
       <div class="wrap nav">
         <span class="muted">PRODUCT_NAME</span>

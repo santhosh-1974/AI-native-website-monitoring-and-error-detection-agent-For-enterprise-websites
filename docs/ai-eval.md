@@ -1,15 +1,21 @@
 # AI Evaluation Log
 
-Prompt version: `triage-v1` (finding triager), `generate-v1` (journey generator).
+Status: **NOT VERIFIED** (no live LLM provider evaluation has been run yet).
 
-## Automated checks run
+Prompt versions: `triage-v1` (finding triager), `generate-v1` (journey generator).
 
-- Prompt injection fixture test (`packages/agent/src/agent.test.ts`): confirmed `<untrusted_evidence>` delimiter is sent, invalid/injected JSON output (`{"delete_all":true}`) is discarded by Zod validation, retried once, and never triggers write actions.
-- Off-site URL rejection test (`packages/agent/src/agent.test.ts`): confirmed AI-generated `goto` steps pointing off the verified hostname are rejected.
-- Redaction leakage test (`packages/agent/src/agent.test.ts`): confirmed Authorization, Cookie, API key tokens, emails, phone numbers, long digits, and query values are stripped and only counts are recorded in `redaction_report`.
-- Evidence bound test (`packages/agent/src/agent.test.ts`): confirmed `errorMessage` <= 1200 chars and `domExcerpt` <= 800 chars after redaction.
+## Plumbing tests run with mocks only (NOT a live AI evaluation)
 
-## Pending human / live-provider evaluation
+These unit tests in `packages/agent/src/agent.test.ts` used a mock `LlmProvider`, not the Anthropic API:
 
-- Run seeded e-commerce faults from `fixtures/demo-site` (`broken_button`, `api_500`, `js_exception`, `missing_text`) against the live Anthropic model configured via `LLM_MODEL` once `ANTHROPIC_API_KEY` is provided.
-- Record precision and manually review prompt output before launch.
+- Untrusted data delimiter check (`<untrusted_evidence>` sent; mock returned `{"delete_all":true}` which Zod rejected; retried once).
+- Off-site URL rejection check (mock returned `https://attacker.example.test/`; validator threw).
+- Redaction regex check (synthetic strings with Authorization, Cookie, API key, email, phone, long digits, query values stripped; counts only returned).
+- Post-redaction length bounds check (`errorMessage` <= 1200 chars, `domExcerpt` <= 800 chars).
+
+## NOT VERIFIED (required before Phase 6 exit)
+
+- Live Anthropic API call using real `ANTHROPIC_API_KEY` and `LLM_MODEL`.
+- Evaluation of seeded e-commerce faults from `fixtures/demo-site` (`broken_button`, `api_500`, `js_exception`, `missing_text`, `prompt_injection`) against the real model.
+- Manual review of accuracy, precision, tone, and hallucination resistance.
+- Per-organization daily token budget enforcement under real token usage.

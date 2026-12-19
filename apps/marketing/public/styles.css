@@ -1,0 +1,137 @@
+:root {
+  --color-bg: #f6f5f2;
+  --color-surface: #ffffff;
+  --color-border: #d9d7d0;
+  --color-text: #14181f;
+  --color-text-muted: #4b5563;
+  --color-accent: #0b5c8c;
+  --color-accent-hover: #094a71;
+  --color-code-bg: #eeece6;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    'IBM Plex Sans',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 24px;
+}
+header,
+footer {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+footer {
+  border-bottom: 0;
+  border-top: 1px solid var(--color-border);
+  margin-top: 48px;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.wordmark {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+nav a {
+  color: var(--color-text);
+  text-decoration: none;
+  margin-left: 16px;
+  font-size: 14px;
+}
+nav a:hover,
+nav a:focus {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--color-accent);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+  color: #ffffff;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+h1 {
+  font-size: 44px;
+  line-height: 48px;
+  margin: 0 0 16px 0;
+}
+h2 {
+  font-size: 20px;
+  line-height: 28px;
+  margin: 32px 0 12px 0;
+}
+p {
+  max-width: 70ch;
+}
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 24px;
+  margin: 24px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+th,
+td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+}
+th {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+code {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  background: var(--color-code-bg);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.muted {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

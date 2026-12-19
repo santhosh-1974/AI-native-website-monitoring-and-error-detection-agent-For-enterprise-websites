@@ -65,6 +65,9 @@ jobs:
       - name: Secret scan
         run: npm run secret-scan
 
+      - name: Banned design pattern scan
+        run: npm run banned-scan
+
       - name: Lint
         run: npm run lint
 

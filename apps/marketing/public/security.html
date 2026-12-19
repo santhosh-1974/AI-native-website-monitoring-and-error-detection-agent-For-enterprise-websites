@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Security | PRODUCT_NAME</title>
+    <meta name="description" content="Security architecture and controls for PRODUCT_NAME." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="wordmark" href="/">PRODUCT_NAME</a>
+        <nav aria-label="Marketing navigation">
+          <a href="/product">Product</a>
+          <a href="/security">Security</a>
+          <a href="/contact">Contact</a>
+          <a href="/login">Sign in</a>
+          <a class="btn-primary" href="/signup">Start monitoring a site</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <h1>Security</h1>
+      <ul>
+        <li>
+          <strong>Domain verification:</strong> No crawl, run, or AI generation starts unless the
+          domain is verified via DNS TXT record or well-known file.
+        </li>
+        <li>
+          <strong>SSRF protection:</strong> Only HTTPS on verified hostnames is permitted. DNS is
+          resolved before requests and redirects, blocking loopback, private, link-local, and cloud
+          metadata ranges.
+        </li>
+        <li>
+          <strong>Tenant isolation:</strong> Every tenant table uses PostgreSQL Row Level Security
+          with <code>FORCE ROW LEVEL SECURITY</code> and transaction-local organization context.
+        </li>
+        <li>
+          <strong>Encrypted secrets:</strong> Site credentials, GitHub tokens, and webhook signing
+          secrets use AES-256-GCM envelope encryption.
+        </li>
+        <li>
+          <strong>Redaction before AI:</strong> Headers, tokens, emails, phone numbers, long digit
+          sequences, and query string values are removed before LLM analysis.
+        </li>
+        <li>
+          <strong>Crawler identity:</strong> Requests identify themselves with
+          <code>PRODUCT_NAME-Bot/0.1</code> and honor <code>robots.txt</code> by default.
+        </li>
+      </ul>
+      <p>Security contact: replace with your real security contact email before launch.</p>
+    </main>
+    <footer>
+      <div class="wrap nav">
+        <span class="muted">PRODUCT_NAME</span>
+        <nav aria-label="Footer navigation">
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms">Terms and conditions</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

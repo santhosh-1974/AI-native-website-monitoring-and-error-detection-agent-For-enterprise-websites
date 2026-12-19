@@ -1,0 +1,9 @@
+{
+  "name": "PRODUCT_NAME",
+  "short_name": "PRODUCT_NAME",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F5F2",
+  "theme_color": "#0B5C8C",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

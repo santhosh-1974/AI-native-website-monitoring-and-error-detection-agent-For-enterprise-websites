@@ -4,17 +4,17 @@ const portSchema = z.coerce.number().int().min(1).max(65535);
 
 const nonEmptyString = z.string().trim().min(1);
 
-const httpUrlSchema = z.string().url().refine((value) => {
+const httpUrlSchema = z.url().refine((value) => {
   const parsed = new URL(value);
   return parsed.protocol === 'http:' || parsed.protocol === 'https:';
 }, 'Must use http or https scheme');
 
-const postgresUrlSchema = z.string().url().refine((value) => {
+const postgresUrlSchema = z.url().refine((value) => {
   const parsed = new URL(value);
   return parsed.protocol === 'postgres:' || parsed.protocol === 'postgresql:';
 }, 'Must use postgres or postgresql scheme');
 
-const redisUrlSchema = z.string().url().refine((value) => {
+const redisUrlSchema = z.url().refine((value) => {
   const parsed = new URL(value);
   return parsed.protocol === 'redis:' || parsed.protocol === 'rediss:';
 }, 'Must use redis or rediss scheme');
@@ -50,7 +50,7 @@ export const envSchema = z.strictObject({
 
   SMTP_HOST: nonEmptyString,
   SMTP_PORT: portSchema,
-  EMAIL_FROM: z.string().email(),
+  EMAIL_FROM: z.email(),
 
   ANTHROPIC_API_KEY: nonEmptyString.optional(),
   LLM_MODEL: nonEmptyString.optional(),

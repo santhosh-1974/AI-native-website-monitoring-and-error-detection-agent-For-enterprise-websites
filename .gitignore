@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.npm/
+
+# Build output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Local runtime and test artifacts
+artifacts/
+playwright-report/
+test-results/
+tmp/
+*.log
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local archive (never commit)
+docs/files.zip

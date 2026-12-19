@@ -1,0 +1,89 @@
+import cookieParser from 'cookie-parser';
+import express, { type Express } from 'express';
+import type { DbPool } from '@product-name/db';
+import { formatApiError } from '@product-name/shared';
+import type { Logger } from 'pino';
+import { createAuthRouter, type GitHubOAuthClient } from './auth.js';
+import type { EmailSender } from './email.js';
+import { createLogger } from './logger.js';
+import {
+  attachRequestId,
+  errorHandler,
+  loadSession,
+  securityHeaders,
+  strictCors,
+} from './middleware.js';
+import { createOrgsRouter } from './orgs.js';
+import type { RateLimiter } from './rate-limit.js';
+
+export interface CreateAppDeps {
+  pool: DbPool;
+  emailSender: EmailSender;
+  dashboardOrigin: string;
+  isSecureEnv: boolean;
+  logger?: Logger | undefined;
+  githubOAuth?: GitHubOAuthClient | undefined;
+  loginLimiter?: RateLimiter | undefined;
+  signupLimiter?: RateLimiter | undefined;
+  resetLimiter?: RateLimiter | undefined;
+  extraRouters?: ReadonlyArray<express.Router> | undefined;
+}
+
+export function createApp(deps: CreateAppDeps): Express {
+  const logger = deps.logger ?? createLogger();
+  const app = express();
+
+  app.disable('x-powered-by');
+  app.use(attachRequestId);
+  app.use(securityHeaders(deps.isSecureEnv));
+  app.use(strictCors(deps.dashboardOrigin));
+  app.use(express.json({ limit: '1mb' }));
+  app.use(cookieParser());
+
+  app.get('/healthz', (_req, res) => {
+    res.status(200).json({ status: 'ok', service: 'api' });
+  });
+
+  app.get('/readyz', async (_req, res) => {
+    try {
+      await deps.pool.query('SELECT 1');
+      res.status(200).json({ status: 'ready', service: 'api' });
+    } catch {
+      res.status(503).json({ status: 'unavailable', service: 'api' });
+    }
+  });
+
+  app.use('/api/v1', loadSession(deps.pool));
+  app.use(
+    '/api/v1',
+    createAuthRouter({
+      pool: deps.pool,
+      emailSender: deps.emailSender,
+      dashboardOrigin: deps.dashboardOrigin,
+      isSecureEnv: deps.isSecureEnv,
+      githubOAuth: deps.githubOAuth,
+      loginLimiter: deps.loginLimiter,
+      signupLimiter: deps.signupLimiter,
+      resetLimiter: deps.resetLimiter,
+    }),
+  );
+  app.use(
+    '/api/v1',
+    createOrgsRouter({
+      pool: deps.pool,
+      emailSender: deps.emailSender,
+      dashboardOrigin: deps.dashboardOrigin,
+    }),
+  );
+
+  for (const router of deps.extraRouters ?? []) {
+    app.use('/api/v1', router);
+  }
+
+  app.use((req, res) => {
+    res.status(404).json(formatApiError('NOT_FOUND', 'Route not found', req.ctx.requestId));
+  });
+
+  app.use(errorHandler(logger));
+  return app;
+}

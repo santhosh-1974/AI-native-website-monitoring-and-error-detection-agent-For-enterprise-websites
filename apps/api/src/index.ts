@@ -1,36 +1,43 @@
-import { createServer } from 'node:http';
+import { parseEnv } from '@product-name/config';
+import { createDbPool } from '@product-name/db';
+import { createApp } from './app.js';
+import { MemoryEmailSender } from './email.js';
+import { createLogger } from './logger.js';
 
-const port = Number(process.env['API_PORT'] ?? 3000);
-const host = '127.0.0.1';
-
-const server = createServer((req, res) => {
-  if (req.url === '/healthz' && req.method === 'GET') {
-    res.writeHead(200, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ status: 'ok', service: 'api' }));
-    return;
-  }
-
-  res.writeHead(404, { 'content-type': 'application/json' });
-  res.end(
-    JSON.stringify({
-      error: {
-        code: 'NOT_FOUND',
-        message: 'Route not found',
-        requestId: 'placeholder',
-      },
-    }),
-  );
-});
-
-server.listen(port, host, () => {
-  process.stdout.write(`api placeholder listening on http://${host}:${String(port)}\n`);
-});
-
-function shutdown(): void {
-  server.close(() => {
-    process.exit(0);
+function main(): void {
+  const env = parseEnv();
+  const logger = createLogger();
+  const pool = createDbPool({
+    connectionString: env.DATABASE_URL,
+    applicationName: 'api',
   });
+  const app = createApp({
+    pool,
+    emailSender: new MemoryEmailSender(),
+    dashboardOrigin: env.DASHBOARD_ORIGIN,
+    isSecureEnv: env.NODE_ENV === 'production' || env.NODE_ENV === 'staging',
+    logger,
+  });
+
+  const server = app.listen(env.API_PORT, '127.0.0.1', () => {
+    logger.info({ port: env.API_PORT }, 'API server listening');
+  });
+
+  const shutdown = (): void => {
+    server.close(() => {
+      pool
+        .end()
+        .then(() => {
+          process.exit(0);
+        })
+        .catch(() => {
+          process.exit(1);
+        });
+    });
+  };
+
+  process.on('SIGINT', shutdown);
+  process.on('SIGTERM', shutdown);
 }
 
-process.on('SIGINT', shutdown);
-process.on('SIGTERM', shutdown);
+main();

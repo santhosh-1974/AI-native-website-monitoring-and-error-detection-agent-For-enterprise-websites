@@ -7,5 +7,21 @@
     "dev": "tsx src/index.ts",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@product-name/config": "0.0.0",
+    "@product-name/db": "0.0.0",
+    "@product-name/security": "0.0.0",
+    "@product-name/shared": "0.0.0",
+    "cookie-parser": "1.4.7",
+    "express": "5.3.0",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "1.4.10",
+    "@types/express": "5.0.6",
+    "@types/supertest": "7.2.1",
+    "supertest": "7.3.2"
   }
 }

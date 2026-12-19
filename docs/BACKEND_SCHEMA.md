@@ -398,7 +398,7 @@ REVOKE UPDATE, DELETE ON audit_logs FROM app_user;
 
 Roles:
 
-- `app_owner`: owns schema, runs migrations. Not used by the application at runtime.
+- `app_owner`: owns schema, runs migrations, and owns narrow `SECURITY DEFINER` lookup helpers. Has `BYPASSRLS` strictly so those read-only helpers (`lookup_*_org_id`, `org_has_members`) work under `FORCE ROW LEVEL SECURITY`. Never used by the application at runtime.
 - `app_user`: used by API and workers. No `BYPASSRLS`, no superuser, no `CREATE`.
 
 Bootstrap: roles `app_owner` and `app_user` are created in a bootstrap step before migrations run (a Docker init script locally, and a documented bootstrap script for staging and production). Migrations assume both roles already exist, so `REVOKE UPDATE, DELETE ON audit_logs FROM app_user;` runs safely after `audit_logs` table creation.

@@ -9,8 +9,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@product-name/agent": "0.0.0",
     "@product-name/config": "0.0.0",
     "@product-name/db": "0.0.0",
+    "@product-name/runner": "0.0.0",
     "@product-name/security": "0.0.0",
     "@product-name/shared": "0.0.0",
     "cookie-parser": "1.4.7",

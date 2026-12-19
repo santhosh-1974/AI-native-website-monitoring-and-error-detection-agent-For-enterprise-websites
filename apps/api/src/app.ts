@@ -1,10 +1,15 @@
+import { randomBytes } from 'node:crypto';
 import cookieParser from 'cookie-parser';
 import express, { type Express } from 'express';
+import type { LlmProvider } from '@product-name/agent';
 import type { DbPool } from '@product-name/db';
+import type { DnsResolver } from '@product-name/security';
 import { formatApiError } from '@product-name/shared';
 import type { Logger } from 'pino';
 import { createAuthRouter, type GitHubOAuthClient } from './auth.js';
 import type { EmailSender } from './email.js';
+import { createFindingsIntegrationsRouter, type GitHubClient } from './findings-integrations.js';
+import { MemoryRunQueue, createJourneysRunsRouter, type RunQueue } from './journeys-runs.js';
 import { createLogger } from './logger.js';
 import {
   attachRequestId,
@@ -13,7 +18,6 @@ import {
   securityHeaders,
   strictCors,
 } from './middleware.js';
-import type { DnsResolver } from '@product-name/security';
 import { createOrgsRouter } from './orgs.js';
 import type { RateLimiter } from './rate-limit.js';
 import { createSitesRouter } from './sites.js';
@@ -25,7 +29,13 @@ export interface CreateAppDeps {
   emailSender: EmailSender;
   dashboardOrigin: string;
   isSecureEnv: boolean;
+  masterKey?: Buffer | undefined;
+  masterKeyVersion?: number | undefined;
   storage?: ArtifactStorage | undefined;
+  runQueue?: RunQueue | undefined;
+  llmProvider?: LlmProvider | undefined;
+  githubClient?: GitHubClient | undefined;
+  crawlerUserAgent?: string | undefined;
   dnsTxtResolver?: DnsTxtResolver | undefined;
   dnsResolver?: DnsResolver | undefined;
   fetchImpl?: typeof fetch | undefined;
@@ -39,6 +49,10 @@ export interface CreateAppDeps {
 
 export function createApp(deps: CreateAppDeps): Express {
   const logger = deps.logger ?? createLogger();
+  const storage = deps.storage ?? new MemoryArtifactStorage();
+  const runQueue = deps.runQueue ?? new MemoryRunQueue();
+  const masterKey = deps.masterKey ?? randomBytes(32);
+  const masterKeyVersion = deps.masterKeyVersion ?? 1;
   const app = express();
 
   app.disable('x-powered-by');
@@ -87,10 +101,36 @@ export function createApp(deps: CreateAppDeps): Express {
     '/api/v1',
     createSitesRouter({
       pool: deps.pool,
-      storage: deps.storage ?? new MemoryArtifactStorage(),
+      storage,
       dnsTxtResolver: deps.dnsTxtResolver,
       dnsResolver: deps.dnsResolver,
       fetchImpl: deps.fetchImpl,
+    }),
+  );
+  app.use(
+    '/api/v1',
+    createJourneysRunsRouter({
+      pool: deps.pool,
+      storage,
+      runQueue,
+      masterKey,
+      masterKeyVersion,
+      llmProvider: deps.llmProvider,
+      crawlerUserAgent: deps.crawlerUserAgent,
+      dnsResolver: deps.dnsResolver,
+      fetchImpl: deps.fetchImpl,
+    }),
+  );
+  app.use(
+    '/api/v1',
+    createFindingsIntegrationsRouter({
+      pool: deps.pool,
+      masterKey,
+      masterKeyVersion,
+      dashboardOrigin: deps.dashboardOrigin,
+      llmProvider: deps.llmProvider,
+      githubClient: deps.githubClient,
+      dnsResolver: deps.dnsResolver,
     }),
   );
 

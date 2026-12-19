@@ -6,6 +6,11 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "dependencies": {
+    "@product-name/security": "0.0.0",
+    "@product-name/shared": "0.0.0",
+    "zod": "4.6.7"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"

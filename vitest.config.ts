@@ -6,5 +6,7 @@ export default defineConfig({
     include: ['{apps,packages}/*/src/**/*.test.ts'],
     exclude: ['**/dist/**', '**/node_modules/**'],
     passWithNoTests: false,
+    // DB integration suites share one PostgreSQL test database and acquire migration locks.
+    fileParallelism: false,
   },
 });

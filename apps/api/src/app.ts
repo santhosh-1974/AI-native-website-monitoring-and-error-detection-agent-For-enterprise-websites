@@ -13,14 +13,22 @@ import {
   securityHeaders,
   strictCors,
 } from './middleware.js';
+import type { DnsResolver } from '@product-name/security';
 import { createOrgsRouter } from './orgs.js';
 import type { RateLimiter } from './rate-limit.js';
+import { createSitesRouter } from './sites.js';
+import { MemoryArtifactStorage, type ArtifactStorage } from './storage.js';
+import type { DnsTxtResolver } from './verification.js';
 
 export interface CreateAppDeps {
   pool: DbPool;
   emailSender: EmailSender;
   dashboardOrigin: string;
   isSecureEnv: boolean;
+  storage?: ArtifactStorage | undefined;
+  dnsTxtResolver?: DnsTxtResolver | undefined;
+  dnsResolver?: DnsResolver | undefined;
+  fetchImpl?: typeof fetch | undefined;
   logger?: Logger | undefined;
   githubOAuth?: GitHubOAuthClient | undefined;
   loginLimiter?: RateLimiter | undefined;
@@ -73,6 +81,16 @@ export function createApp(deps: CreateAppDeps): Express {
       pool: deps.pool,
       emailSender: deps.emailSender,
       dashboardOrigin: deps.dashboardOrigin,
+    }),
+  );
+  app.use(
+    '/api/v1',
+    createSitesRouter({
+      pool: deps.pool,
+      storage: deps.storage ?? new MemoryArtifactStorage(),
+      dnsTxtResolver: deps.dnsTxtResolver,
+      dnsResolver: deps.dnsResolver,
+      fetchImpl: deps.fetchImpl,
     }),
   );
 

@@ -119,40 +119,31 @@ export async function executeRunJob(runId: string, deps: ExecuteRunJobDeps): Pro
     return secret;
   };
 
-  let latestDriver: PlaywrightJourneyDriver | undefined;
+  let traceZip: Buffer | undefined;
+  let harJson: Buffer | undefined;
   const summary = await executeJourneyWithRetry(
     jobData.steps,
     async () => {
-      if (latestDriver) {
-        await latestDriver.dispose();
-      }
-      const driver = await PlaywrightJourneyDriver.create({
+      return PlaywrightJourneyDriver.create({
         ...deps.driverOptions,
         hasCredentialSteps,
         secretSentinels: [...credentialCache.values()],
       });
-      latestDriver = driver;
-      return driver;
     },
     {
       siteId: jobData.site_id,
       verifiedHostname: jobData.hostname,
       resolveCredential,
       maxDurationMs: 300_000,
+      beforeDispose: async (driver) => {
+        if (driver instanceof PlaywrightJourneyDriver) {
+          const arts = await driver.finalizeArtifacts();
+          traceZip = arts.traceZip;
+          harJson = arts.harJson;
+        }
+      },
     },
   );
-
-  let traceZip: Buffer | undefined;
-  let harJson: Buffer | undefined;
-  if (latestDriver) {
-    try {
-      const arts = await latestDriver.finalizeArtifacts();
-      traceZip = arts.traceZip;
-      harJson = arts.harJson;
-    } finally {
-      await latestDriver.dispose();
-    }
-  }
 
   const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
   const uploadedArtifacts: Array<{

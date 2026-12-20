@@ -23,16 +23,41 @@
         </nav>
       </div>
     </header>
-    <main><p class="muted"><strong>DRAFT:</strong> Not for publication until product features and real screenshots are verified.</p><h1>Security</h1>
+    <main>
+      <p class="muted">
+        <strong>DRAFT:</strong> Not for publication until product features and real screenshots are
+        verified.
+      </p>
+      <h1>Security</h1>
       <ul>
-        <li><strong>Domain verification:</strong> No crawl, run, or AI generation starts unless the domain is verified via DNS TXT record or well-known file.</li>
-        <li><strong>SSRF protection:</strong> Only HTTPS on verified hostnames is permitted. DNS is resolved before requests and redirects, blocking loopback, private, link-local, and cloud metadata ranges.</li>
-        <li><strong>Tenant isolation:</strong> Every tenant table uses PostgreSQL Row Level Security with <code>FORCE ROW LEVEL SECURITY</code> and transaction-local organization context.</li>
-        <li><strong>Encrypted secrets:</strong> Site credentials, GitHub tokens, and webhook signing secrets use AES-256-GCM envelope encryption.</li>
-        <li><strong>Redaction before AI:</strong> Headers, tokens, emails, phone numbers, long digit sequences, and query string values are removed before LLM analysis.</li>
-        <li><strong>Crawler identity:</strong> Requests identify themselves with <code>PRODUCT_NAME-Bot/0.1</code> and honor <code>robots.txt</code> by default.</li>
+        <li>
+          <strong>Domain verification:</strong> No crawl, run, or AI generation starts unless the
+          domain is verified via DNS TXT record or well-known file.
+        </li>
+        <li>
+          <strong>SSRF protection:</strong> Only HTTPS on verified hostnames is permitted. DNS is
+          resolved before requests and redirects, blocking loopback, private, link-local, and cloud
+          metadata ranges.
+        </li>
+        <li>
+          <strong>Tenant isolation:</strong> Every tenant table uses PostgreSQL Row Level Security
+          with <code>FORCE ROW LEVEL SECURITY</code> and transaction-local organization context.
+        </li>
+        <li>
+          <strong>Encrypted secrets:</strong> Site credentials, GitHub tokens, and webhook signing
+          secrets use AES-256-GCM envelope encryption.
+        </li>
+        <li>
+          <strong>Redaction before AI:</strong> Headers, tokens, emails, phone numbers, long digit
+          sequences, and query string values are removed before LLM analysis.
+        </li>
+        <li>
+          <strong>Crawler identity:</strong> Requests identify themselves with
+          <code>PRODUCT_NAME-Bot/0.1</code> and honor <code>robots.txt</code> by default.
+        </li>
       </ul>
-      <p>Security contact: replace with your real security contact email before launch.</p></main>
+      <p>Security contact: replace with your real security contact email before launch.</p>
+    </main>
     <footer>
       <div class="wrap nav">
         <span class="muted">PRODUCT_NAME</span>

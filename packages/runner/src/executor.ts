@@ -150,6 +150,7 @@ export async function executeJourneyWithRetry(
   options: DetectorOptions & {
     maxDurationMs?: number;
     resolveCredential?: (ref: string) => Promise<string | undefined>;
+    beforeDispose?: (driver: JourneyExecutionDriver) => Promise<void>;
   },
 ): Promise<RunExecutionSummary> {
   const maxDurationMs = Math.min(options.maxDurationMs ?? 300_000, 300_000);
@@ -214,6 +215,9 @@ export async function executeJourneyWithRetry(
         return summary;
       }
     } finally {
+      if (options.beforeDispose) {
+        await options.beforeDispose(driver);
+      }
       await driver.dispose();
     }
   }

@@ -1,0 +1,29 @@
+# Sandboxed Playwright Chromium runner image.
+# Runs as non-root user with NO NET_ADMIN capability and NO iptables inside the container.
+# Network isolation is enforced at the Docker network level (see scripts/test-runner-egress.sh).
+FROM mcr.microsoft.com/playwright:v1.65.2-noble AS base
+WORKDIR /app
+
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY apps/worker/package.json apps/worker/package.json
+COPY packages/config/package.json packages/config/package.json
+COPY packages/db/package.json packages/db/package.json
+COPY packages/runner/package.json packages/runner/package.json
+COPY packages/security/package.json packages/security/package.json
+COPY packages/shared/package.json packages/shared/package.json
+RUN npm ci --ignore-scripts
+
+COPY apps/worker apps/worker
+COPY packages/config packages/config
+COPY packages/db packages/db
+COPY packages/runner packages/runner
+COPY packages/security packages/security
+COPY packages/shared packages/shared
+RUN npm run build -w @product-name/shared -w @product-name/config -w @product-name/security -w @product-name/db -w @product-name/runner -w @product-name/worker
+
+FROM mcr.microsoft.com/playwright:v1.65.2-noble AS runtime
+WORKDIR /app
+ENV NODE_ENV=production
+USER pwuser
+COPY --from=base --chown=pwuser:pwuser /app /app
+CMD ["node", "apps/worker/dist/index.js"]

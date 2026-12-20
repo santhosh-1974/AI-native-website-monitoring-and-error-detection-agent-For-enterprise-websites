@@ -16,3 +16,9 @@ export {
   normalizeUrlPattern,
   type FingerprintInput,
 } from './fingerprint.js';
+export {
+  PlaywrightJourneyDriver,
+  sanitizeHarJson,
+  type PlaywrightDriverOptions,
+  type PlaywrightRunArtifacts,
+} from './playwright-driver.js';

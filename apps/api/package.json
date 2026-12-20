@@ -9,14 +9,19 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1185.0",
+    "@aws-sdk/s3-request-presigner": "3.1185.0",
     "@product-name/agent": "0.0.0",
     "@product-name/config": "0.0.0",
     "@product-name/db": "0.0.0",
     "@product-name/runner": "0.0.0",
     "@product-name/security": "0.0.0",
     "@product-name/shared": "0.0.0",
+    "bullmq": "6.7.12",
     "cookie-parser": "1.4.7",
     "express": "5.3.0",
+    "ioredis": "6.1.1",
+    "nodemailer": "10.6.3",
     "pino": "10.4.0",
     "zod": "4.6.7"
   },

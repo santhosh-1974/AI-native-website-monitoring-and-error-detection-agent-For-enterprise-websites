@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.git
+.github
+node_modules
+coverage
+dist
+build
+artifacts
+playwright-report
+test-results
+tmp
+*.log
+*.tsbuildinfo
+docs

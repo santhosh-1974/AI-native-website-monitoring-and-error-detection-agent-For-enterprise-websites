@@ -32,4 +32,5 @@ WHERE NOT EXISTS (
 
 SELECT format('GRANT CONNECT, CREATE ON DATABASE %I TO %I', :'db_name', :'app_owner_user')\gexec
 SELECT format('GRANT CONNECT ON DATABASE %I TO %I', :'db_name', :'app_user')\gexec
+SELECT format('ALTER SCHEMA public OWNER TO %I', :'app_owner_user')\gexec
 SQL

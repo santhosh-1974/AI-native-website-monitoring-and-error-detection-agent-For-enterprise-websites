@@ -8,5 +8,7 @@ export default defineConfig({
     passWithNoTests: false,
     // DB integration suites share one PostgreSQL test database and acquire migration locks.
     fileParallelism: false,
+    // Argon2id hashing + containerized Postgres roundtrips exceed Vitest's 5s default.
+    testTimeout: 30_000,
   },
 });
